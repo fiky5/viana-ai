@@ -67,6 +67,9 @@ export async function POST(req: Request) {
     model: MODEL,
     instructions: INSTRUCTIONS,
     messages: await convertToModelMessages(messages),
+    onError: ({ error }) => {
+      console.error("Viana chat error:", error);
+    },
   });
 
   return createUIMessageStreamResponse({
